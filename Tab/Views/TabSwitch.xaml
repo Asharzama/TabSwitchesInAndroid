@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tab.Views.TabSwitch"
+             xmlns:viewmodel="clr-namespace:Tab.ViewModels">
+    
+   
+
+    <VerticalStackLayout Padding="20">
+        <Label Text="App Switch Detector" FontSize="24" />
+        <Label Text="{Binding CurrentApp}" FontSize="18" />
+
+        <Button Text="Start Monitoring" Command="{Binding StartMonitoringCommand}" />
+        <Button Text="Stop Monitoring" Command="{Binding StopMonitoringCommand}" />
+
+        <CollectionView ItemsSource="{Binding SwitchHistory}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding .}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
